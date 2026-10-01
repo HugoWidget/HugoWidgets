@@ -1,4 +1,5 @@
 QT += core gui widgets qml
+QT += statemachine
 CONFIG += c++2b
 RC_ICONS = icon/we_tp.ico
 
@@ -9,16 +10,13 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 INCLUDEPATH +=../deps/WECore/include
 include( ../deps/WECore/WECore.pri)
-include( ../deps/Qlementine.pri)
 INCLUDEPATH +=\
     ../deps
 SOURCES += \
-    lightsystem.cpp \
     lightwidget.cpp \
     main.cpp \
     querymaindialog.cpp
 HEADERS += \
-    lightsystem.h \
     lightwidget.h \
     querymaindialog.h
 FORMS += \

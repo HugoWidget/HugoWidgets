@@ -20,10 +20,11 @@
 #define HUGOLAUNCHTOOLPAGE_H
 
 #include <QWidget>
-#include"../HugoMain/functionpagebase.h"
+#include "../HugoMain/functionpagebase.h"
 #include <QThread>
-#include"HugoUtils/include/WinUtils/WinUtils.h"
-#include"HugoUtils/include/WinUtils/WinSvcMgr.h"
+#include <atomic>
+#include "WinUtils/WinUtils.h"
+#include "WinUtils/WinSvcMgr.h"
 
 class ProcessStatusChecker;
 namespace Ui {
@@ -44,8 +45,6 @@ public:
     virtual QString id() const;
     virtual QString name() const;
 
-    virtual bool handleCommand(const QString& command, const QVariantMap& args = QVariantMap());
-
 private slots:
 
     void on_m_btnStop_clicked();
@@ -62,7 +61,6 @@ private:
     void startProcessStatusMonitor();
     void stopProcessStatusMonitor();
     WinUtils::MonitorHandle m_kill={};
-    WinUtils::MonitorHandle m_empty={};
     QThread* m_statusThread = nullptr;
     ProcessStatusChecker* m_statusChecker = nullptr;
 };

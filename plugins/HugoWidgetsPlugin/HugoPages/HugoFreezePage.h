@@ -26,7 +26,7 @@
 #include "../HugoMain/FunctionPageBase.h"
 #include "HugoPages/HFreezeApiEx.h"
 #include "HugoPages/HFreezeNone.h"
-#include "HugoUtils/HFreezeDriver.h"
+#include "HugoUtils/HugoFreeze/HFreezeDriver.h"
 #include "QDiskButton.h"
 namespace Ui {
 class HugoFreezePage;
@@ -44,8 +44,6 @@ public:
     virtual QString id() const;
     virtual QString name() const;
 
-    virtual bool handleCommand(const QString &command,
-                               const QVariantMap &args = QVariantMap());
 private slots:
     void onComboFreezeModeCurrentTextChanged(const QString &arg1);
     void on_m_btnRefresh_clicked();
@@ -58,6 +56,8 @@ private:
     Ui::HugoFreezePage *ui = nullptr;
     QVector<QDiskButton *> m_diskBtns;
     QList<QStorageInfo> diskList;
+    // Driver 模式需要管理员权限，仅提示一次。
+    bool m_driverAdminWarned = false;
 
 private:
     IHugoFreeze *m_freeze = nullptr;

@@ -41,12 +41,9 @@ HugoMountPage::~HugoMountPage() {
     ui = nullptr;
 }
 
-QString HugoMountPage::id() const { return "hugo_mountpage"; }
+QString HugoMountPage::id() const { return "Hugo.Mount"; }
 
 QString HugoMountPage::name() const { return "SWAce希沃虚拟磁盘管理"; }
-
-bool HugoMountPage::handleCommand(const QString &command,
-                                  const QVariantMap &args) {}
 
 void HugoMountPage::queryAndRefresh() {
     auto pThis = g_hMount;

@@ -1,5 +1,7 @@
 QT += core gui widgets
 DEFINES += HU_DISABLE_INSTALLER
+DEFINES += HU_DISABLE_ART
+DEFINES += HUGOUTILS_NO_EXPORTS
 TEMPLATE = lib
 CONFIG += plugin
 CONFIG += c++2b
@@ -27,7 +29,10 @@ INCLUDEPATH += ../../deps/HugoUtils/include/
 SOURCES += \
     HugoPages/HFreezeApiEx.cpp \
     HugoPages/HFreezeNone.cpp \
+    HugoPages/HugoFreezeFilePage.cpp \
+    HugoPages/HugoInfoPage.cpp \
     HugoPages/HugoLaunchToolPage.cpp \
+    HugoPages/HugoLogsPage.cpp \
     HugoPages/HugoPasswordPage.cpp \
     HugoPages/HugoProtectPage.cpp \
     HugoPages/QDiskButton.cpp \
@@ -37,8 +42,12 @@ SOURCES += \
 
 HEADERS += \
     ../HugoMain/FunctionPageBase.h \
+    ../HugoMain/IHugoMain.h \
     HugoPages/HFreezeNone.h \
+    HugoPages/HugoFreezeFilePage.h \
+    HugoPages/HugoInfoPage.h \
     HugoPages/HugoLaunchToolPage.h \
+    HugoPages/HugoLogsPage.h \
     HugoPages/HugoPasswordPage.h \
     HugoPages/HugoProtectPage.h \
     HugoPages/QDiskButton.h \

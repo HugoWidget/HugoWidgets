@@ -85,14 +85,9 @@ HugoFreezePage::HugoFreezePage(QWidget *parent)
 
 HugoFreezePage::~HugoFreezePage() { delete ui; }
 
-QString HugoFreezePage::id() const { return "hugo_freezepage"; }
+QString HugoFreezePage::id() const { return "Hugo.Freeze"; }
 
 QString HugoFreezePage::name() const { return "希沃冰点管理"; }
-
-bool HugoFreezePage::handleCommand(const QString &command,
-                                   const QVariantMap &args) {
-    return 0;
-}
 
 void HugoFreezePage::onComboFreezeModeCurrentTextChanged(const QString &arg1) {
     if (m_freeze) {
@@ -107,6 +102,14 @@ void HugoFreezePage::onComboFreezeModeCurrentTextChanged(const QString &arg1) {
         ui->m_checkFreeze->setEnabled(false);
         m_freeze = m_freezeApi;
     } else if (arg1 == "Driver") {
+        // Driver 模式需要管理员权限，非管理员运行时给出一次性提示。
+        if (!m_driverAdminWarned && !isRunningAsAdmin()) {
+            m_driverAdminWarned = true;
+            QMessageBox::warning(
+                this, "需要管理员权限",
+                "Driver 模式需要以管理员身份运行本程序，"
+                "否则无法加载和控制磁盘过滤驱动。");
+        }
         if (!m_freezeDriver) {
             m_freezeDriver = new HFreezeDriver;
         }

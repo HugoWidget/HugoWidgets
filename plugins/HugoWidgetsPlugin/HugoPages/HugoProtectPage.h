@@ -20,54 +20,44 @@
 #define HUGOPROTECTPAGE_H
 
 #include "../HugoMain/functionpagebase.h"
-#include <QWidget>
-#include <QPushButton>
+#include <QGridLayout>
 #include <QLabel>
-#include <QVBoxLayout>
-#include <optional>
+#include <QPushButton>
 #include <QTimer>
-#include <QThread>
-#include <QFile>
-#include <QDir>
+#include <QWidget>
 
-// 前置声明
-namespace WinUtils {
-    class Console;
-}
-
-class HugoProtectPage : public FunctionPageBase
-{
+/**
+ * @brief 希沃文件保护开关页面。
+ *
+ * 通过 DriverService 安装/卸载文件保护驱动，该操作需要管理员权限，
+ * 因此 adminRequired() 返回 true，由宿主在打开页面时提示。
+ */
+class HugoProtectPage : public FunctionPageBase {
     Q_OBJECT
 public:
     explicit HugoProtectPage(QWidget *parent = nullptr);
     ~HugoProtectPage() override;
 
-    // 基类纯虚函数实现
     QString id() const override;
     QString name() const override;
-    bool handleCommand(const QString& command, const QVariantMap& args = QVariantMap()) override;
+    bool adminRequired() const override { return true; }
+
     void init() override;
 
 private slots:
-    // GUI按钮槽函数
     void onEnableProtect();
     void onDisableProtect();
     void checkProtectStatus();
+
 private:
-    // 核心业务逻辑（GUI/非GUI共用）
     bool executeProtectOperation(int operation);
-    // 非GUI模式处理
-    void handleNoGuiMode(const QVariantMap& args);
-    void showInteractiveMenu();
-    // 解析命令行参数
-    std::optional<int> parseArgs(const QVariantMap& args);
+
     QTimer *m_checkTimer = nullptr;
-    // GUI控件
-    QPushButton* m_btnEnable;
-    QPushButton* m_btnDisable;
-    QLabel* m_resultLabel;
-    QGridLayout* m_mainLayout;
-    QLabel* m_isEnableLabel;
+    QPushButton *m_btnEnable = nullptr;
+    QPushButton *m_btnDisable = nullptr;
+    QLabel *m_resultLabel = nullptr;
+    QGridLayout *m_mainLayout = nullptr;
+    QLabel *m_isEnableLabel = nullptr;
 };
 
 #endif // HUGOPROTECTPAGE_H

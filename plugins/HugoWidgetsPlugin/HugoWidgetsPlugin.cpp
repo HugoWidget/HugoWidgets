@@ -19,11 +19,14 @@
 #include "HugoPages/HugoPasswordPage.h"
 #include "hugowidgetsplugin.h"
 
-#include "HugoPages/HugoLaunchToolPage.h"
-#include "HugoPages/HugoPasswordPage.h"
-#include "HugoPages/HugoProtectPage.h"
+#include "../HugoMain/IHugoMain.h"
+#include "HugoPages/HugoFreezeFilePage.h"
 #include "HugoPages/HugoFreezePage.h"
+#include "HugoPages/HugoInfoPage.h"
+#include "HugoPages/HugoLaunchToolPage.h"
+#include "HugoPages/HugoLogsPage.h"
 #include "HugoPages/HugoMountPage.h"
+#include "HugoPages/HugoProtectPage.h"
 
 #include "WECore/plugin/wplugin.h"
 #include "WECore/plugin/wplugindata.h"
@@ -66,14 +69,17 @@ bool HugoWidgetsPlugin::init(WMessage &msg) {
     auto createPage=[&](FunctionPageBase* base){
     WMessage msg2;
     msg2.object = base;
-    WEvent extEvent(QString("hugo.hugowidget.hugowidgets.addpage"), msg2);
+    WEvent extEvent(QString(HugoWidgets::Consts::Event::AddPage), msg2);
     widgetManager->publish(extEvent);
     };
     createPage(new HugoPasswordPage);
     createPage(new HugoFreezePage);
+    createPage(new HugoFreezeFilePage);
     createPage(new HugoLaunchToolPage);
     createPage(new HugoMountPage);
     createPage(new HugoProtectPage);
+    createPage(new HugoInfoPage);
+    createPage(new HugoLogsPage);
 
     return true;
 }

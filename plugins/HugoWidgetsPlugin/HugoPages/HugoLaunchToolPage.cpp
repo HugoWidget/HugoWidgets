@@ -25,7 +25,7 @@ HugoLaunchToolPage::HugoLaunchToolPage(QWidget *parent)
     startProcessStatusMonitor();
 }
 
-QString HugoLaunchToolPage::id() const { return "hugo_launchtoolpage"; }
+QString HugoLaunchToolPage::id() const { return "Hugo.LaunchTool"; }
 
 QString HugoLaunchToolPage::name() const { return "希沃启动工具"; }
 
@@ -34,9 +34,6 @@ HugoLaunchToolPage::~HugoLaunchToolPage() {
     stopProcessStatusMonitor();
     delete ui;
 }
-
-bool HugoLaunchToolPage::handleCommand(const QString &command,
-                                       const QVariantMap &args) {}
 
 void HugoLaunchToolPage::on_m_btnStop_clicked() {
     if (m_kill.hStopEvent && m_kill.hThread)

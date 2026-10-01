@@ -22,7 +22,7 @@
 #include <QCheckBox>
 #include <QColor>
 
-#include "HugoUtils/HFreezeInterface.h"
+#include "HugoUtils/HugoFreeze/HFreezeInterface.h"
 
 class QDiskButton : public QCheckBox {
     Q_OBJECT

@@ -17,7 +17,7 @@
  * along with HugoWidgets. If not, see <https://www.gnu.org/licenses/>.
  */
 #pragma once
-#include "HugoUtils/HFreezeInterface.h"
+#include "HugoUtils/HugoFreeze/HFreezeInterface.h"
 #ifndef HU_DISABLE_FREEZE
 
 class HFreezeNone : public IHugoFreeze {

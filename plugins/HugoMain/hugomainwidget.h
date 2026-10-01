@@ -23,7 +23,6 @@
 #include <QMainWindow>
 #include <QMap>
 #include <QSet>
-#include <QVariantMap>
 
 #include "functionpagebase.h"
 
@@ -38,8 +37,6 @@ public:
                             QWidget *parent = nullptr);
     ~HugoMainWidget();
     virtual void initWidget();
-    bool executeCommand(const QString &functionId, const QString &command,
-                        const QVariantMap &args = QVariantMap());
 
 private slots:
     void onButtonClicked(const QString &functionId);
@@ -50,6 +47,7 @@ private:
     void createMenuBar();
     void createCentralWidget();
     void addHomePage();
+    void openSettings();
     FunctionPageBase *openFunctionPageById(const QString &functionId);
 
 private:
@@ -58,7 +56,8 @@ private:
     QMap<QString, FunctionPageBase *> m_allPagesById;
     QSet<QString> m_openPages;
     QMap<QString, QMetaObject::Connection> m_pageConnections;
-    bool noGui = false;
+    // 已提示过需要管理员权限的页面，避免重复弹窗。
+    QSet<QString> m_adminWarnedPages;
 };
 
 #endif // HUGOMAINWIDGET_H

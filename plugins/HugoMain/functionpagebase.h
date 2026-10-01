@@ -18,13 +18,21 @@
  */
 #ifndef FUNCTIONPAGEBASE_H
 #define FUNCTIONPAGEBASE_H
+#include "WinUtils/WinPch.h"
+#include "WinUtils/WinUtils.h"
 
 #include <QWidget>
 #include <QString>
-#include <QVariantMap>
 
-class FunctionPageBase : public QWidget
-{
+using namespace WinUtils;
+
+/**
+ * @brief 功能页面基类。
+ *
+ * 各插件页面继承本类，由宿主 HugoMainWidget 放入标签页展示。
+ * 需要管理员权限的页面重写 adminRequired()，宿主会在打开时给出提示。
+ */
+class FunctionPageBase : public QWidget {
     Q_OBJECT
 public:
     explicit FunctionPageBase(QWidget *parent = nullptr) : QWidget(parent) {}
@@ -36,16 +44,19 @@ public:
     virtual QString id() const = 0;
     virtual QString name() const = 0;
 
-    virtual bool handleCommand(const QString& command, const QVariantMap& args = QVariantMap()) = 0;
+    /// 该页面的功能是否需要管理员权限才能正常执行。
+    virtual bool adminRequired() const { return false; }
 
-    static void setNoGuiMode(bool mode) { s_noGuiMode = mode; }
-    static bool noGuiMode() { return s_noGuiMode; }
+    /// 当前进程是否以管理员身份运行。
+    static bool isRunningAsAdmin();
 
 signals:
     void closeRequested();
-
-private:
-    static inline bool s_noGuiMode = false;
 };
+
+inline bool FunctionPageBase::isRunningAsAdmin() {
+    return IsCurrentProcessAdmin();
+}
+
 Q_DECLARE_METATYPE(FunctionPageBase*)
 #endif // FUNCTIONPAGEBASE_H

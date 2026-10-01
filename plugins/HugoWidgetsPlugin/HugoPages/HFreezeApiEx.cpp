@@ -18,7 +18,6 @@
  */
 #include "hfreezeapiex.h"
 
-#include <QDebug>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -47,7 +46,6 @@ bool HFreezeApiEx::parseJsonResponse(const std::wstring& rawMsg, QJsonObject& ro
     QJsonParseError parseError;
     const QJsonDocument jsonDoc = QJsonDocument::fromJson(jsonStr.toUtf8(), &parseError);
     if (jsonDoc.isNull() || parseError.error != QJsonParseError::NoError) {
-        qDebug() << "JSON parse error:" << parseError.errorString();
         return false;
     }
     rootObj = jsonDoc.object();

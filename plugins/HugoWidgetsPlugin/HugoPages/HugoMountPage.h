@@ -38,9 +38,6 @@ public:
     virtual QString id() const;
     virtual QString name() const;
 
-    virtual bool handleCommand(const QString &command,
-                               const QVariantMap &args = QVariantMap());
-
 private slots:
     void on_m_btnQuery_clicked();
     void on_m_btnMount_clicked();

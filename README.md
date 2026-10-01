@@ -18,7 +18,24 @@ Qt6
 
 ## 功能
 
-与HugoProgs类似，但提供更友好的操作方式，并计划内置开机自启，修改配置等功能。
+与HugoProgs类似，但提供更友好的操作方式。当前已实现（仅覆盖无需后台常驻运行的功能）以下页面：
+
+| 页面 | 说明 |
+| --- | --- |
+| 希沃信息 | 查看希沃版本、安装目录、驱动与配置文件路径、MachineId 等信息 |
+| 密码破解 | 查看/重置希沃相关密码 |
+| 希沃冰点管理 | 管理希沃冰点（保护状态、驱动等） |
+| 冰点配置编辑器 | 直接编辑冰点配置（VolumeInfo.config）的字段与冻结分区掩码 |
+| SWAce希沃虚拟磁盘管理 | 管理 SWAce 虚拟磁盘的挂载与卸载 |
+| 希沃启动工具 | 启动希沃相关工具 |
+| 文件保护 | 文件保护相关操作（需要管理员权限） |
+| 日志管理 | 扫描并查看/清理指定目录下的 Hugo 日志 |
+
+> [!NOTE]
+>
+> 需要管理员权限的功能（如文件保护、冰点配置写入）会给出提示；标题栏右侧显示当前是否以管理员身份运行。
+
+后续计划内置开机自启、修改配置等功能。
 
 ## 项目组成
 
@@ -30,8 +47,6 @@ Qt6
 
 [HugoUtils](https://github.com/HugoWidget/HugoUtils)(Hugo系列核心库)
 
-[Qlementine](https://github.com/oclero/qlementine)(Qt 风格组件库)
-
 [WidgetExplorer](https://github.com/howdy213/WidgetExplorer)(Qt 插件框架)
 
 [WECore](https://github.com/howdy213/WECore)(Qt 插件框架核心库)
@@ -41,8 +56,6 @@ Qt6
 本项目采用 GPLv3 许可证，详情参见 [LICENSE](LICENSE) 文件。
 
 WidgetExplorer: [Apache License 2.0](licenses/LICENSE-WidgetExplorer)
-
-Qlementine: [MIT 许可证](licenses/LICENSE-Qlementine)
 
 Qt: [LGPLv3 许可证](licenses/LICENSE.LESSER-Qt)
 

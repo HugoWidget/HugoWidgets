@@ -1,5 +1,7 @@
 QT += core gui widgets
 DEFINES += HU_DISABLE_INSTALLER
+DEFINES += HU_DISABLE_ART
+DEFINES += HUGOUTILS_NO_EXPORTS
 TEMPLATE = lib
 CONFIG += plugin
 CONFIG += c++2b
@@ -30,6 +32,7 @@ SOURCES += \
 HEADERS += \
     functionpagebase.h \
     hugomainplugin.h \
-    hugomainwidget.h
+    hugomainwidget.h \
+    IHugoMain.h
 
 FORMS += \

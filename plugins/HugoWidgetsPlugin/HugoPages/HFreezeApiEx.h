@@ -19,7 +19,7 @@
 #ifndef HFREEZEAPIEX_H
 #define HFREEZEAPIEX_H
 
-#include "HugoUtils/HFreezeApi.h"
+#include "HugoUtils/HugoFreeze/HFreezeApi.h"
 #include <QJsonObject>
 
 class HFreezeApiEx final : public HFreezeApi

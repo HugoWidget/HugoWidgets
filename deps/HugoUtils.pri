@@ -1,17 +1,23 @@
+LIBS += -lgdi32
+
 SOURCES += \
     $$PWD/HugoUtils/src/HugoUtils/BruteforceModel.cpp \
     $$PWD/HugoUtils/src/HugoUtils/GPL3.cpp \
-    $$PWD/HugoUtils/src/HugoUtils/HFreezeApi.cpp \
-    $$PWD/HugoUtils/src/HugoUtils/HFreezeDriver.cpp \
-    $$PWD/HugoUtils/src/HugoUtils/HFreezeDriver_p.cpp \
-    $$PWD/HugoUtils/src/HugoUtils/HFreezeFile_p.cpp \
-    $$PWD/HugoUtils/src/HugoUtils/HFreezeInterface.cpp \
+    $$PWD/HugoUtils/src/HugoUtils/HugoFreeze/HFreezeApi.cpp \
+    $$PWD/HugoUtils/src/HugoUtils/HugoFreeze/HFreezeConfig.cpp \
+    $$PWD/HugoUtils/src/HugoUtils/HugoFreeze/HFreezeDriver.cpp \
+    $$PWD/HugoUtils/src/HugoUtils/HugoFreeze/HFreezeDriverBackend.cpp \
+    $$PWD/HugoUtils/src/HugoUtils/HugoFreeze/HFreezeDriverEx.cpp \
+    $$PWD/HugoUtils/src/HugoUtils/HugoFreeze/HFreezeFileBackend.cpp \
+    $$PWD/HugoUtils/src/HugoUtils/HugoFreeze/HFreezeInterface.cpp \
     $$PWD/HugoUtils/src/HugoUtils/HInfo.cpp \
     $$PWD/HugoUtils/src/HugoUtils/HInstaller.cpp \
     $$PWD/HugoUtils/src/HugoUtils/HLock.cpp \
     $$PWD/HugoUtils/src/HugoUtils/HMount.cpp \
     $$PWD/HugoUtils/src/HugoUtils/HPassword.cpp \
+    $$PWD/HugoUtils/src/HugoUtils/HugoString.cpp \
     $$PWD/HugoUtils/src/HugoUtils/HugoUtils.cpp \
+    $$PWD/HugoUtils/src/HugoUtils/HugoUtilsC.cpp \
     $$PWD/HugoUtils/src/WinUtils/AWDef.cpp \
     $$PWD/HugoUtils/src/WinUtils/CmdParser.cpp \
     $$PWD/HugoUtils/src/WinUtils/Console.cpp \
@@ -21,6 +27,7 @@ SOURCES += \
     $$PWD/HugoUtils/src/WinUtils/Injector.cpp \
     $$PWD/HugoUtils/src/WinUtils/Logger.cpp \
     $$PWD/HugoUtils/src/WinUtils/StrConvert.cpp \
+    $$PWD/HugoUtils/src/WinUtils/UIAccess.cpp \
     $$PWD/HugoUtils/src/WinUtils/WinReg.cpp \
     $$PWD/HugoUtils/src/WinUtils/WinSvcMgr.cpp \
     $$PWD/HugoUtils/src/WinUtils/WinUtils.cpp \
@@ -35,15 +42,22 @@ SOURCES += \
 HEADERS += \
     $$PWD/HugoUtils/include/HugoUtils/BruteforceModel.h \
     $$PWD/HugoUtils/include/HugoUtils/GPL3.h \
-    $$PWD/HugoUtils/include/HugoUtils/HArt.h \
-    $$PWD/HugoUtils/include/HugoUtils/HFreezeApi.h \
-    $$PWD/HugoUtils/include/HugoUtils/HFreezeDriver.h \
-    $$PWD/HugoUtils/include/HugoUtils/HFreezeInterface.h \
+    $$PWD/HugoUtils/include/HugoUtils/HugoFreeze/HFreezeApi.h \
+    $$PWD/HugoUtils/include/HugoUtils/HugoFreeze/HFreezeConfig.h \
+    $$PWD/HugoUtils/include/HugoUtils/HugoFreeze/HFreezeDef.h \
+    $$PWD/HugoUtils/include/HugoUtils/HugoFreeze/HFreezeDriver.h \
+    $$PWD/HugoUtils/include/HugoUtils/HugoFreeze/HFreezeDriverBackend.h \
+    $$PWD/HugoUtils/include/HugoUtils/HugoFreeze/HFreezeDriverEx.h \
+    $$PWD/HugoUtils/include/HugoUtils/HugoFreeze/HFreezeFileBackend.h \
+    $$PWD/HugoUtils/include/HugoUtils/HugoFreeze/HFreezeInterface.h \
     $$PWD/HugoUtils/include/HugoUtils/HInfo.h \
     $$PWD/HugoUtils/include/HugoUtils/HInstaller.h \
+    $$PWD/HugoUtils/include/HugoUtils/HLock.h \
     $$PWD/HugoUtils/include/HugoUtils/HMount.h \
     $$PWD/HugoUtils/include/HugoUtils/HPassword.h \
+    $$PWD/HugoUtils/include/HugoUtils/HugoString.h \
     $$PWD/HugoUtils/include/HugoUtils/HugoUtils.h \
+    $$PWD/HugoUtils/include/HugoUtils/HugoUtilsC.h \
     $$PWD/HugoUtils/include/HugoUtils/HugoUtilsDef.h \
     $$PWD/HugoUtils/include/HugoUtils/httplib/httplib.h \
     $$PWD/HugoUtils/include/WinUtils/AWDef.h \
@@ -55,6 +69,7 @@ HEADERS += \
     $$PWD/HugoUtils/include/WinUtils/Injector.h \
     $$PWD/HugoUtils/include/WinUtils/Logger.h \
     $$PWD/HugoUtils/include/WinUtils/StrConvert.h \
+    $$PWD/HugoUtils/include/WinUtils/UIAccess.h \
     $$PWD/HugoUtils/include/WinUtils/WinIPC.h \
     $$PWD/HugoUtils/include/WinUtils/WinPch.h \
     $$PWD/HugoUtils/include/WinUtils/WinReg.h \
